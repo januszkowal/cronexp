@@ -20,7 +20,7 @@ class CronPartFactory(
         val listOfValues = ArrayList<Int>()
         val cronParts = ArrayList<CronPart>()
         try {
-            for (subexpression in expression.split(",")) {
+            for (subexpression in expression.split(",", limit = 10)) {
                 if (subexpression == "*") {
                     cronParts.add(createAllValuesPart())
                 } else if (subexpression.contains("-")) {
